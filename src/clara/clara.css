@@ -1,0 +1,241 @@
+/* ===========================================================
+   Portada «Clara» (propuesta B del rediseño, nov-2026).
+   Todo va dentro de .clara para no chocar con los estilos
+   globales de las demás páginas (index.css).
+   Oro ScanOrder #E3B84D → #D4AF37 con negro #0A0A0A.
+   =========================================================== */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(../assets/inicio/schibsted.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.clara {
+  --negro: #0A0A0A;
+  --fondo: #F6F5F1;
+  --fondo-2: #ECEAE2;
+  --oro: #E3B84D;
+  --oro-2: #D4AF37;
+  --oro-degradado: linear-gradient(135deg, #E3B84D, #D4AF37);
+  --texto: #0A0A0A;
+  --texto-2: #46463F;
+  --claro: #F6F5F1;
+  --claro-2: #C9C6BB;
+  --regla: rgba(10, 10, 10, .16);
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --margen: 64px;
+  --ancho: 1200px;
+  --radio: 1.75rem;
+  --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem; --e5: 4rem; --e6: 6.5rem;
+
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.clara img { display: block; max-width: 100%; height: auto; }
+.clara a { color: inherit; }
+.clara p { margin: 0; text-wrap: pretty; }
+.clara :is(h1, h2, h3) { margin: 0; font-family: var(--sans); font-weight: 700; line-height: 1.1; letter-spacing: normal; color: inherit; text-wrap: balance; }
+.clara ::selection { background: var(--oro); color: var(--negro); }
+.clara :focus-visible { outline: 3px solid var(--negro); outline-offset: 3px; border-radius: 4px; }
+.clara .en-negro :focus-visible { outline-color: var(--oro); }
+.clara [id] { scroll-margin-top: 5rem; }
+.clara .sr { position: absolute; left: -9999px; }
+.clara .sr:focus { left: var(--margen); top: 8px; z-index: 20; background: var(--negro); color: var(--claro); padding: .5rem 1rem; }
+.clara .caja { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin-left: auto; margin-right: auto; padding-left: var(--margen); padding-right: var(--margen); }
+
+/* Cabecera */
+.clara .cab { position: sticky; top: 0; z-index: 10; background: rgba(246, 245, 241, .94); border-bottom: 1px solid var(--regla); }
+.clara .cab .caja { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); height: 4.5rem; }
+.clara .marca { display: flex; align-items: center; gap: .65rem; text-decoration: none; font: 700 1.3125rem/1 var(--sans); letter-spacing: -.03em; }
+.clara .emblema { width: 2.5rem; height: auto; flex: none; }
+.clara .cab nav { display: flex; gap: 2rem; font-size: .9375rem; font-weight: 500; }
+.clara .cab nav a { text-decoration: none; color: var(--texto-2); }
+.clara .cab nav a:hover { color: var(--texto); }
+
+/* Botones */
+.clara .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .8rem 1.75rem; font: 700 1rem/1 var(--sans); text-decoration: none; border-radius: .75rem; border: 2px solid transparent; transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, color .2s; }
+.clara .boton--oro { background: var(--oro-degradado); color: var(--negro); }
+.clara .boton--oro:hover { transform: translateY(-2px); box-shadow: 0 .75rem 1rem -.5rem rgba(10, 10, 10, .35); }
+.clara .boton--negro { background: var(--negro); color: var(--claro); }
+.clara .boton--negro:hover { transform: translateY(-2px); }
+.clara .boton--borde { border-color: var(--negro); color: var(--negro); }
+.clara .boton--borde:hover { background: var(--negro); color: var(--claro); }
+.clara .boton--chico { min-height: 2.75rem; padding: .6rem 1.25rem; font-size: .9375rem; }
+
+/* Portada */
+.clara .hero { padding-top: 3.25rem; text-align: center; }
+.clara .hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; max-width: 15ch; margin-left: auto; margin-right: auto; }
+.clara .hero .sub { max-width: 34rem; margin: var(--e2) auto 0; font-size: 1.1875rem; color: var(--texto-2); }
+.clara .hero__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e2); margin-top: var(--e3); }
+.clara .escenario { position: relative; margin-top: 2.5rem; height: clamp(25rem, 46vw, 40rem); overflow: hidden; }
+.clara .escenario::before { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; background: var(--negro); border-radius: var(--radio) var(--radio) 0 0; }
+.clara .escenario .caja { position: relative; height: 100%; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.75rem, 3vw, 2.5rem); }
+.clara .escenario .movil { flex: none; }
+.clara .escenario .movil--c { width: clamp(11.5rem, 22vw, 19rem); margin-bottom: -3%; }
+.clara .escenario .movil--s { width: clamp(9.5rem, 17vw, 15rem); margin-bottom: -5%; }
+
+/* Móvil */
+.clara .movil { position: relative; margin: 0; padding: .45rem; background: #050505; border-radius: 2.4rem; box-shadow: 0 0 0 1px rgba(246, 245, 241, .38), 0 1.75rem 2.5rem -1rem rgba(10, 10, 10, .55); }
+.clara .movil img { width: 100%; aspect-ratio: 760 / 1647; object-fit: cover; border-radius: 1.95rem; background: #111; }
+
+/* Secciones */
+.clara .sec { padding: var(--e6) 0; }
+.clara .sec--alt { background: var(--fondo-2); }
+.clara .titulo { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 800; }
+.clara .cabecera { max-width: 44rem; margin-bottom: var(--e5); }
+.clara .cabecera p { margin-top: var(--e2); font-size: 1.1875rem; color: var(--texto-2); }
+.clara .cabecera .aviso { font-size: .875rem; margin-top: .5rem; }
+
+/* Bloques de producto */
+.clara .bloque { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.clara .bloque + .bloque { margin-top: var(--e6); }
+.clara .bloque--inv .bloque__visual { order: 2; }
+.clara .bloque__visual { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.75rem, 2.5vw, 2rem); }
+.clara .bloque__visual .movil { width: clamp(10.5rem, 17vw, 15rem); }
+.clara .bloque__visual .movil:nth-child(2) { margin-bottom: -2.5rem; }
+.clara .bloque__visual .movil:only-child { width: clamp(12rem, 22vw, 18rem); }
+.clara .bloque h3 { font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+.clara .bloque p { margin-top: var(--e2); font-size: 1.125rem; color: var(--texto-2); max-width: 30rem; }
+.clara .puntos { list-style: none; margin: var(--e3) 0 0; padding: 0; max-width: 30rem; }
+.clara .puntos li { padding-top: .8rem; padding-bottom: .8rem; border-top: 1px solid var(--regla); font-weight: 500; }
+.clara .puntos li:last-child { border-bottom: 1px solid var(--regla); }
+
+/* Para el jefe (negro) */
+.clara .negro { background: var(--negro); color: var(--claro); }
+.clara .negro .cabecera p { color: var(--claro-2); }
+.clara .jefe { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--e4) clamp(1.5rem, 3vw, 3rem); }
+.clara .ventana { margin: 0; background: #F5F6F8; border-radius: .9rem; overflow: hidden; box-shadow: 0 0 0 1px rgba(246, 245, 241, .18), 0 2rem 2.5rem -1.5rem rgba(0, 0, 0, .8); }
+.clara .ventana::before { content: ""; display: block; height: .9rem; background: #1b1b1a; }
+.clara .ventana img { width: 100%; height: auto; }
+.clara .jefe__a { grid-column: 1 / span 7; }
+.clara .jefe__b { grid-column: 8 / span 5; }
+.clara .jefe__c { grid-column: 1 / span 5; }
+.clara .jefe__d { grid-column: 6 / span 7; }
+.clara .jefe .ventana--cocina { aspect-ratio: 16 / 8.2; }
+.clara .jefe .ventana--cocina img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+.clara .jefe .ventana--rec { aspect-ratio: 16 / 10; }
+.clara .jefe .ventana--rec img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.clara .jefe h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; margin-top: var(--e2); }
+.clara .jefe p { margin-top: .4rem; color: var(--claro-2); max-width: 32rem; }
+.clara .jefe .nota { grid-column: 1 / -1; font-size: .8125rem; color: var(--claro-2); }
+
+/* Qué incluye */
+.clara .indice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--e4); list-style: none; margin: 0; padding: 0; }
+.clara .indice li { padding-top: 1.1rem; padding-bottom: 1.1rem; border-top: 2px solid var(--negro); font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.clara .indice span { display: block; margin-top: .35rem; font-size: .9375rem; font-weight: 400; letter-spacing: 0; color: var(--texto-2); }
+
+/* Preguntas */
+.clara .faq { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); }
+.clara .faq details { border-top: 1px solid var(--regla); }
+.clara .faq details:last-child { border-bottom: 1px solid var(--regla); }
+.clara .faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--e3); cursor: pointer; list-style: none; padding-top: 1.25rem; padding-bottom: 1.25rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.clara .faq summary::-webkit-details-marker { display: none; }
+.clara .faq summary::after { content: ""; flex: none; width: .65rem; height: .65rem; border-right: 2px solid var(--negro); border-bottom: 2px solid var(--negro); transform: rotate(45deg) translate(-2px, -2px); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.clara .faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.clara .faq details p { padding-bottom: 1.25rem; color: var(--texto-2); max-width: 38rem; }
+
+/* Cierre */
+.clara .cierre { padding: var(--e6) 0; }
+.clara .cierre__bloque { background: var(--oro-degradado); color: var(--negro); border-radius: var(--radio); padding: 4.5rem; display: grid; grid-template-columns: 7fr 5fr; gap: var(--e4); align-items: end; }
+.clara .cierre h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; }
+.clara .cierre p { font-size: 1.1875rem; }
+.clara .cierre__acciones { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e3); }
+.clara .cierre :focus-visible { outline-color: var(--negro); }
+
+/* Pie */
+.clara .pie-web { padding-top: var(--e4); padding-bottom: var(--e4); border-top: 1px solid var(--regla); }
+.clara .pie-web .caja { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e3) var(--e4); }
+.clara .pie-web nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: .9375rem; font-weight: 500; }
+.clara .pie-web nav a { text-decoration: none; color: var(--texto-2); }
+.clara .pie-web nav a:hover { color: var(--texto); }
+.clara .pie-web .mas { flex-basis: 100%; padding-top: var(--e3); border-top: 1px solid var(--regla); }
+.clara .pie-web .legal { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .875rem; color: var(--texto-2); }
+
+@keyframes clara-sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .clara .hero h1, .clara .hero .sub, .clara .hero__acciones { animation: clara-sube .8s cubic-bezier(.22, 1, .36, 1) both; }
+  .clara .hero .sub { animation-delay: .1s; }
+  .clara .hero__acciones { animation-delay: .2s; }
+  .clara .escenario .movil { animation: clara-sube 1s .25s cubic-bezier(.22, 1, .36, 1) both; }
+  .clara .escenario .movil--s:first-child { animation-delay: .35s; }
+}
+
+@media (max-width: 960px) {
+  .clara { --e6: 4rem; --margen: 32px; }
+  .clara .cab nav { display: none; }
+  .clara .bloque, .clara .faq, .clara .cierre__bloque { grid-template-columns: 1fr; }
+  .clara .bloque--inv .bloque__visual, .clara .bloque__visual { order: 0; }
+  .clara .indice { grid-template-columns: repeat(2, 1fr); }
+  .clara .jefe__a, .clara .jefe__b, .clara .jefe__c, .clara .jefe__d { grid-column: 1 / -1; }
+  .clara .escenario { height: clamp(24rem, 70vw, 32rem); }
+  .clara .cierre__bloque { padding: 2.5rem; }
+}
+@media (max-width: 560px) {
+  .clara { --margen: 20px; font-size: 1rem; }
+  .clara .hero .sub { font-size: 1.125rem; }
+  .clara .hero__acciones .boton { width: 100%; }
+  .clara .escenario .movil--s { display: none; }
+  /* El móvil se hunde por abajo en la franja negra, no se corta por arriba. */
+  .clara .escenario .movil--c { width: 14.5rem; margin-bottom: -6.5rem; }
+  .clara .escenario { height: 27rem; }
+  .clara .bloque__visual .movil { width: 9.75rem; }
+  .clara .bloque__visual .movil:only-child { width: 13rem; }
+  .clara .cierre__acciones .boton { width: 100%; }
+  .clara .indice { grid-template-columns: 1fr; }
+  .clara .pie-web .legal { flex-direction: column; }
+}
+
+/* ===========================================================
+   Añadidos para las secciones nuevas y las demás páginas.
+   Mismas piezas de la propuesta B: rayas, móviles negros, tipografía.
+   =========================================================== */
+.clara .indice--3 { grid-template-columns: repeat(3, 1fr); }
+.clara .indice .num { display: block; margin: 0 0 .9rem; font-size: .9375rem; font-weight: 700; letter-spacing: .06em; color: var(--texto-2); }
+.clara .indice .ir { display: inline-block; margin-top: .9rem; font-size: .9375rem; font-weight: 700; letter-spacing: 0; text-decoration: underline; text-decoration-color: var(--oro-2); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.clara .indice a.fila-enlace { display: block; text-decoration: none; }
+.clara .indice a.fila-enlace:hover .ir { text-decoration-color: var(--negro); }
+.clara .texto { max-width: 44rem; }
+.clara .texto p { font-size: 1.125rem; color: var(--texto-2); }
+.clara .texto p + p { margin-top: 1rem; }
+.clara .texto strong { color: var(--texto); }
+.clara .negro .bloque p { color: var(--claro-2); }
+.clara .negro .puntos li { border-color: rgba(246, 245, 241, .2); }
+.clara .negro .nota-captura { margin-top: .75rem; font-size: .8125rem; color: var(--claro-2); }
+.clara .hero--pagina { padding-bottom: 0; }
+
+/* Formulario de «Pide una demo» */
+.clara .pres { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.clara .pres__form { display: grid; gap: 1rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--regla); border-radius: var(--radio); }
+.clara .pres__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.clara .pres__campo { display: grid; gap: .4rem; font-size: .9375rem; font-weight: 700; }
+.clara .pres__campo :is(input, select, textarea) { width: 100%; padding: .85rem 1rem; font: 400 1rem/1.4 var(--sans); color: var(--texto); background: var(--fondo); border: 1.5px solid var(--regla); border-radius: .75rem; }
+.clara .pres__campo textarea { resize: vertical; min-height: 6rem; }
+.clara .pres__campo :is(input, select, textarea):focus { outline: none; border-color: var(--negro); background: #fff; }
+.clara .pres__form .boton { width: 100%; margin-top: .25rem; cursor: pointer; }
+.clara .pres__form .boton:disabled { opacity: .6; cursor: wait; }
+.clara .pres__nota { font-size: .875rem; color: var(--texto-2); text-align: center; }
+.clara .pres__error { padding: .85rem 1rem; border-radius: .75rem; background: #FBE9E6; color: #8A2A1C; font-weight: 600; }
+.clara .pres__hecho { padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--regla); border-radius: var(--radio); }
+.clara .pres__hecho h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+.clara .pres__hecho p { margin-top: var(--e2); color: var(--texto-2); }
+.clara .pres__hecho .boton { margin-top: var(--e3); }
+
+@media (max-width: 960px) {
+  .clara .indice--3 { grid-template-columns: 1fr; }
+  .clara .pres { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .clara .pres__fila { grid-template-columns: 1fr; }
+}
+@media (min-width: 961px) { .clara .pres__info { order: -1; } }
+.clara .pres__info .boton { margin-top: var(--e3); }
+.clara .ir-suelto { font-weight: 700; text-decoration: underline; text-decoration-color: var(--oro-2); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.clara .ir-suelto:hover { text-decoration-color: var(--negro); }
+.clara .hero--pagina + .sec { padding-top: var(--e4); }
+.clara .hero--solo { padding-bottom: var(--e6); }
