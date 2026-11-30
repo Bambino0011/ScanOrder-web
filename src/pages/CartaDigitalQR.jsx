@@ -1,153 +1,128 @@
-import './CartaDigitalQR.css';
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Footer from '../components/Footer';
-import useSeo from '../hooks/useSeo';
+import Pagina from '../clara/Pagina';
+import Icono from '../clara/Icono';
+import { Etiqueta, Movil, Chip, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
+import movilCarta from '../assets/inicio/movil-carta.webp';
+import movilProducto from '../assets/inicio/movil-producto.webp';
+import movilIdioma from '../assets/inicio/movil-idioma.webp';
+import panelCarta from '../assets/inicio/panel-carta.webp';
 
-const STEPS = [
-  { n: '01', t: 'Escanean el QR', d: 'El cliente apunta con la cámara al código QR de la mesa. La carta se abre sola, sin descargar ninguna app.' },
-  { n: '02', t: 'Ven la carta digital', d: 'Explora el menú digital con fotos, alérgenos y descripciones, traducido a su idioma si hace falta.' },
-  { n: '03', t: 'Piden por QR', d: 'Añade los productos y envía el pedido directo a cocina o barra. Sin esperas y sin errores de comanda.' },
-  { n: '04', t: 'Pagan en la mesa', d: 'Paga con tarjeta desde el móvil o en persona. El cobro llega directo a tu cuenta.' },
+const PASOS = [
+  { icono: 'qr', t: 'Escanean el QR', d: 'El cliente apunta con la cámara al código de la mesa. La carta se abre sola, sin descargar ninguna app.' },
+  { icono: 'carta', t: 'Ven la carta digital', d: 'Con fotos, alérgenos y descripciones, y en su idioma si hace falta.' },
+  { icono: 'enviar', t: 'Piden por QR', d: 'Añaden los productos y envían el pedido. Llega directo a cocina y a barra.' },
+  { icono: 'tarjeta', t: 'Pagan como prefieras', d: 'En caja, como siempre, o con tarjeta desde el móvil si activas el cobro online.' },
 ];
 
 const VENTAJAS = [
-  'Menos tiempo en sala: el camarero deja de ir y venir a tomar nota.',
-  'Más ticket medio: la carta sugiere extras y maridajes en el momento justo.',
-  'Cero errores de comanda: el pedido llega tal cual lo pide el cliente.',
-  'Carta siempre actualizada: cambia precios o platos en segundos, sin reimprimir.',
-  'Multi-idioma automático: ideal para zonas con turismo.',
-  'Sin instalar nada: el cliente solo necesita la cámara del móvil.',
+  { icono: 'reloj', t: 'Menos idas y venidas', d: 'El camarero deja de ir a tomar nota y se centra en servir.', oro: true },
+  { icono: 'chispa', t: 'Extras en el momento justo', d: 'La carta sugiere un extra o un maridaje mientras piden.' },
+  { icono: 'check', t: 'Comandas claras', d: 'El pedido llega a cocina tal cual lo pide el cliente.' },
+  { icono: 'editar', t: 'Siempre actualizada', d: 'Cambias precios o platos en segundos, sin reimprimir.' },
+  { icono: 'idioma', t: 'En su idioma', d: 'La carta se traduce sola. Ideal en zonas con turismo.' },
+  { icono: 'movil', t: 'Sin instalar nada', d: 'El cliente solo necesita la cámara del móvil.' },
 ];
 
-const FAQ = [
+const PREGUNTAS = [
   { q: '¿El cliente necesita descargar una app?', a: 'No. Con la cámara del móvil escanea el QR y la carta digital se abre en el navegador al instante.' },
-  { q: '¿Sirve para bares además de restaurantes y cafeterías?', a: 'Sí. ScanOrder está pensado para todo el sector HORECA, incluidos bares: incluso contempla la tapa incluida con la bebida, al estilo de los bares de toda la vida.' },
+  { q: '¿Sirve para bares además de restaurantes y cafeterías?', a: 'Sí. ScanOrder está pensado para toda la hostelería, incluidos los bares: contempla incluso la tapa incluida con la bebida.' },
   { q: '¿Puedo cambiar la carta yo mismo?', a: 'Sí. Editas precios, fotos y platos desde el panel en segundos, y se actualiza al momento en todas las mesas.' },
-  { q: '¿Cómo se cobra?', a: 'El cliente puede pagar por QR con tarjeta desde su móvil o en persona. El dinero llega directo a tu cuenta.' },
+  { q: '¿Cómo se cobra?', a: 'Como prefieras: en caja como siempre, o con tarjeta desde el móvil si activas el cobro online. El dinero de la tarjeta va directo a tu cuenta.' },
+  { q: '¿Tengo que cambiar mi TPV?', a: 'No. ScanOrder funciona junto a lo que ya usas en tu local.' },
 ];
 
-const CartaDigitalQR = () => {
-  useSeo({
+const CartaDigitalQR = () => (
+  <Pagina seo={{
     title: 'Carta digital por QR para bares y restaurantes | ScanOrder',
-    description: 'Carta digital y pedidos por QR para bares, restaurantes y cafeterías. Tus clientes escanean, ven el menú digital, piden y pagan en la mesa. Sin apps, sin esperas y con menos errores.',
+    description: 'Carta digital y pedidos por QR para bares, restaurantes y cafeterías. Tus clientes escanean, ven el menú digital con fotos y piden desde la mesa. Sin apps y junto a tu TPV.',
     path: '/carta-digital-qr',
-  });
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  return (
-    <div className="cpage">
-      <main>
-        {/* HERO */}
-        <section className="cp-hero">
-          <div className="container">
-            <span className="eyebrow">Carta digital · Pedidos por QR</span>
-            <h1 className="cp-h1">
-              Carta digital por <span className="text-gold">QR</span> para bares y restaurantes
-            </h1>
-            <p className="cp-lead">
-              Tus clientes escanean un código QR, ven la <strong>carta digital con fotos</strong>,
-              hacen sus <strong>pedidos por QR</strong> y pagan en la mesa. Sin apps, sin esperas
-              y con menos errores de comanda. Más rapidez en sala y más rentabilidad para tu local.
-            </p>
-            <div className="cp-actions">
-              <Link to="/presupuesto" className="btn btn-primary">Pide presupuesto</Link>
-              <Link to="/" className="btn btn-ghost">← Volver al inicio</Link>
-            </div>
+  }}>
+    <section className="hero-p">
+      <div className="caja">
+        <div>
+          <Etiqueta>Carta digital · Pedidos por QR</Etiqueta>
+          <h1>Carta digital por QR para bares y restaurantes.</h1>
+          <p className="sub">Tus clientes escanean el QR, ven la <strong>carta digital con fotos</strong> y hacen su <strong>pedido por QR</strong> desde la mesa. Sin apps y sin esperar a que pase el camarero.</p>
+          <div className="hero__acciones">
+            <Link className="boton boton--oro" to="/presupuesto">Pide una demo</Link>
+            <Link className="boton boton--borde" to="/carta-digital-qr#como">Cómo funciona <Icono nombre="abajo" tam={18} /></Link>
           </div>
-        </section>
+        </div>
+        <div className="hero-p__visual">
+          <Movil src={movilCarta} alt="Carta digital de ScanOrder con secciones y platos con foto" lazy={false} />
+          <Chip className="chip--a" icono="qr" titulo="Mesa 7" detalle="Carta abierta" retraso=".7s" />
+          <Chip className="chip--b" icono="escudo" titulo="Alérgenos" detalle="En cada plato" retraso=".95s" negro />
+          <Chip className="chip--c" icono="check" titulo="Pedido enviado" detalle="A cocina y barra" retraso="1.2s" />
+        </div>
+      </div>
+    </section>
 
-        {/* QUÉ ES */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">¿Qué es una carta digital por QR?</h2>
-            <p>
-              Una <strong>carta digital por QR</strong> es un menú al que tus clientes acceden
-              escaneando un código QR colocado en la mesa. En lugar de una carta de papel, ven
-              un <strong>menú digital</strong> en su propio móvil: con fotos de cada plato,
-              precios actualizados, alérgenos e incluso traducción automática a su idioma.
-            </p>
-            <p>
-              Con ScanOrder, esa misma carta permite además <strong>pedir por QR</strong> y
-              <strong> pagar en la mesa</strong>, conectando la sala con la cocina y con tu caja.
-              Todo en una sola plataforma para hostelería (HORECA).
-            </p>
-          </div>
-        </section>
+    <section className="sec sec--blanca">
+      <div className="caja bloque">
+        <div className="bloque__visual aparece">
+          <Movil src={movilProducto} alt="Ficha de un producto con foto, opciones y precio" />
+          <Movil src={movilIdioma} alt="La carta traducida a otro idioma" />
+        </div>
+        <div className="texto aparece">
+          <Etiqueta>Qué es</Etiqueta>
+          <h2 className="titulo" style={{ margin: '1rem 0 1.25rem' }}>¿Qué es una carta digital por QR?</h2>
+          <p>Es un menú al que tus clientes entran escaneando un <strong>código QR</strong> de la mesa. En lugar de una carta de papel, ven un <strong>menú digital</strong> en su propio móvil: con fotos de cada plato, precios al día, alérgenos y traducción a su idioma.</p>
+          <p>Con ScanOrder, esa misma carta sirve además para <strong>pedir por QR</strong>: el pedido llega a cocina y a barra, y tú lo controlas todo desde el panel.</p>
+        </div>
+      </div>
+    </section>
 
-        {/* CÓMO FUNCIONA */}
-        <section className="cp-section cp-section--alt">
-          <div className="container">
-            <h2 className="cp-h2">Cómo funciona el pedido por QR</h2>
-            <div className="cp-steps">
-              {STEPS.map((s) => (
-                <article className="cp-step" key={s.n}>
-                  <span className="cp-step-n">{s.n}</span>
-                  <h3 className="cp-step-t">{s.t}</h3>
-                  <p className="cp-step-d">{s.d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+    <section className="sec" id="como">
+      <div className="caja">
+        <div className="cabecera cabecera--centro aparece">
+          <Etiqueta>Paso a paso</Etiqueta>
+          <h2 className="titulo">Cómo funciona el pedido por QR.</h2>
+        </div>
+        <Pasos pasos={PASOS} n={4} />
+      </div>
+    </section>
 
-        {/* VENTAJAS */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Ventajas de la carta digital y los pedidos por QR</h2>
-            <ul className="cp-list">
-              {VENTAJAS.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+    <section className="sec sec--blanca">
+      <div className="caja">
+        <div className="cabecera aparece">
+          <h2 className="titulo">Ventajas de la carta digital y los pedidos por QR.</h2>
+        </div>
+        <Tarjetas items={VENTAJAS} n={3} />
+      </div>
+    </section>
 
-        {/* PARA BARES */}
-        <section className="cp-section cp-section--alt">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Carta QR para bares: con tapa incluida</h2>
-            <p>
-              ScanOrder está pensado también para <strong>bares</strong>, no solo para
-              restaurantes y cafeterías. Contempla la <strong>tapa incluida con la bebida</strong>:
-              cada cliente pide su caña o refresco y elige su tapa desde el móvil, con tope de
-              variedades por mesa, como en los bares de toda la vida. Una carta digital que
-              entiende cómo funciona de verdad un bar.
-            </p>
-          </div>
-        </section>
+    <section className="sec negro en-negro">
+      <div className="caja bloque">
+        <div className="aparece">
+          <Etiqueta>Tu carta, tu control</Etiqueta>
+          <h2 className="titulo" style={{ marginTop: '1rem' }}>Cambia la carta en segundos.</h2>
+          <p className="texto-2" style={{ marginTop: '1rem', fontSize: '1.125rem' }}>Desde el panel editas platos, precios, fotos y disponibilidad. Si se acaba algo, lo marcas y deja de salir en todas las mesas.</p>
+          <Puntos items={['Sin reimprimir cartas', 'Platos agotados al momento', 'Cobro en caja o con tarjeta, como prefieras']} />
+        </div>
+        <div className="aparece">
+          <figure className="ventana">
+            <img src={panelCarta} alt="Editor de la carta con platos, precios y disponibilidad" width="1600" height="878" loading="lazy" decoding="async" />
+          </figure>
+          <p className="texto-2" style={{ marginTop: '.75rem', fontSize: '.8125rem' }}>Captura de demostración.</p>
+        </div>
+      </div>
+    </section>
 
-        {/* FAQ */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Preguntas frecuentes</h2>
-            <div className="cp-faq">
-              {FAQ.map((f) => (
-                <div className="cp-faq-item" key={f.q}>
-                  <h3 className="cp-faq-q">{f.q}</h3>
-                  <p className="cp-faq-a">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+    <section className="sec sec--blanca">
+      <div className="caja">
+        <Link className="tipo aparece" to="/para-bares" style={{ minHeight: '16rem' }}>
+          <span className="tipo__ico" style={{ color: 'var(--oro)' }}><Icono nombre="cerveza" tam={44} grosor={1.6} /></span>
+          <Etiqueta>¿Tienes un bar?</Etiqueta>
+          <h3>Carta QR con la tapa incluida.</h3>
+          <p>Cada bebida con su tapa, como en los bares de toda la vida.</p>
+          <span className="enlace">Ver ScanOrder para bares <Icono nombre="flecha" tam={18} /></span>
+        </Link>
+      </div>
+    </section>
 
-        {/* CTA FINAL */}
-        <section className="cp-cta">
-          <div className="container">
-            <h2 className="cp-cta-title">¿Quieres la carta digital por QR en tu local?</h2>
-            <p className="cp-cta-sub">Te preparamos una propuesta sin compromiso en menos de 24 h.</p>
-            <Link to="/presupuesto" className="btn btn-primary">Pide tu presupuesto</Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
-  );
-};
+    <Preguntas preguntas={PREGUNTAS} />
+    <Cierre titulo="¿Quieres la carta digital en tu local?" texto="Te la enseñamos funcionando con una demo y te preparamos una propuesta a medida, sin compromiso." />
+  </Pagina>
+);
 
 export default CartaDigitalQR;
