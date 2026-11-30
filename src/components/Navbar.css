@@ -1,0 +1,86 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.1rem 0;
+  transition: padding 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.nav--scrolled {
+  padding: 0.6rem 0;
+  background: rgba(246, 241, 232, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.nav__brand { display: flex; align-items: center; gap: 0.6rem; }
+.nav__logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background-color: var(--brass-bright);
+  -webkit-mask: url('../assets/app/logo_emblem_pad.webp') center / contain no-repeat;
+  mask: url('../assets/app/logo_emblem_pad.webp') center / contain no-repeat;
+}
+.nav__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  position: relative;
+  transition: color 0.3s var(--ease);
+}
+.nav__link::after {
+  content: '';
+  position: absolute; left: 0; bottom: -5px;
+  width: 0; height: 1.5px; background: var(--brass);
+  transition: width 0.3s var(--ease);
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link:hover::after { width: 100%; }
+
+.nav__cta { padding: 10px 20px; font-size: 0.88rem; }
+
+.nav__burger { display: none; flex-direction: column; gap: 6px; padding: 8px; }
+.nav__burger span { display: block; width: 26px; height: 2px; background: var(--ink); transition: transform 0.3s var(--ease), opacity 0.3s var(--ease); }
+.nav__burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav__burger.is-open span:nth-child(2) { transform: rotate(-45deg); }
+
+.nav__mobile {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.5rem 1.6rem;
+  background: rgba(246, 241, 232, 0.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav__mobile a { font-size: 1.02rem; font-weight: 500; color: var(--ink); }
+.nav__mobile .btn { margin-top: 0.4rem; }
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__cta { display: none; }
+  .nav__burger { display: flex; }
+}

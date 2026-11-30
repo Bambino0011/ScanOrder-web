@@ -1,10 +1,10 @@
 import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import './LegalModal.css';
+import './Footer.css';
 
 /**
  * Ventanas de Privacidad, Términos y Contacto (formulario por EmailJS).
- * Las abre el pie de la web (Pie.jsx).
+ * Las usan el pie antiguo (Footer) y el de la portada nueva (Inicio).
  * Al abrir otra ventana se remonta (key) y el formulario empieza de cero.
  * modal: 'privacy' | 'terms' | 'contact' | null
  */
