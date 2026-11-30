@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Pagina from '../clara/Pagina';
 import Icono from '../clara/Icono';
-import { Etiqueta, Movil, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
+import { Etiqueta, Movil, Chip, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
 import movilCarta from '../assets/inicio/movil-carta.webp';
 import movilProducto from '../assets/inicio/movil-producto.webp';
 import movilIdioma from '../assets/inicio/movil-idioma.webp';
@@ -50,6 +50,9 @@ const CartaDigitalQR = () => (
         </div>
         <div className="hero-p__visual">
           <Movil src={movilCarta} alt="Carta digital de ScanOrder con secciones y platos con foto" lazy={false} />
+          <Chip className="chip--a" icono="qr" titulo="Mesa 7" detalle="Carta abierta" retraso=".7s" />
+          <Chip className="chip--b" icono="escudo" titulo="Alérgenos" detalle="En cada plato" retraso=".95s" negro />
+          <Chip className="chip--c" icono="check" titulo="Pedido enviado" detalle="A cocina y barra" retraso="1.2s" />
         </div>
       </div>
     </section>
