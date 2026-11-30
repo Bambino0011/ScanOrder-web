@@ -1,142 +1,124 @@
-import './CartaDigitalQR.css';
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Footer from '../components/Footer';
-import useSeo from '../hooks/useSeo';
+import Pagina from '../clara/Pagina';
+import { Movil, Ventana, Puntos, Indice, Preguntas, Cierre } from '../clara/piezas';
+import movilCarta from '../assets/inicio/movil-carta.webp';
+import movilExtras from '../assets/inicio/movil-extras.webp';
+import panelCocina from '../assets/inicio/panel-cocina.webp';
+import '../clara/tapas.css';
+
+// Cómo funcionan hoy las tapas en la app (modo bar): la tapa gratis se pide al camarero;
+// la app avisa de cuántas tocan y de las variedades por mesa, y las tapas de pago se
+// piden aparte desde el móvil. Ya no existe el modo en que el cliente elige la tapa en la app.
 
 const PASOS = [
-  { n: '01', t: 'Piden la bebida', d: 'El cliente escanea el QR de la mesa y pide su caña, refresco o copa desde el móvil. Sin esperar al camarero.' },
-  { n: '02', t: 'Eligen su tapa', d: 'Cada bebida da derecho a su tapa. El cliente elige cuál quiere de las disponibles, con tope de variedades por mesa.' },
-  { n: '03', t: 'Llega a la barra', d: 'El pedido (bebidas + tapas) entra directo a barra y cocina, sin errores ni comandas perdidas.' },
-  { n: '04', t: 'Pagan en la mesa', d: 'Pagan con tarjeta desde el móvil o en persona cuando quieran. Sin colas en la barra.' },
+  { t: 'Piden la bebida', d: 'Escanean el QR y piden su caña, refresco o copa desde el móvil.' },
+  { t: 'La app cuenta sus tapas', d: 'Le avisa de cuántas tapas gratis le tocan y de que se las pida al camarero.' },
+  { t: 'Llega a barra y cocina', d: 'El pedido entra en la pantalla de cocina, con las tapas de pago marcadas.' },
+  { t: 'Pagan como siempre', d: 'En caja, o con tarjeta desde el móvil si activas el cobro online.' },
 ];
 
 const VENTAJAS = [
-  'Gestiona la tapa incluida de verdad: una tapa por bebida, con sus reglas reales.',
-  'Tope de variedades por mesa: evita el caos de 8 tapas distintas en una ronda.',
-  'Menos camareros desbordados en horas punta: el cliente pide solo.',
-  'Cero errores de comanda: la tapa y la bebida llegan tal cual se piden.',
-  'Sube el ticket: la app sugiere otra ronda o un extra al pagar.',
-  'Alérgenos y “sin tapa” contemplados: cada cliente elige con criterio.',
+  { t: 'La tapa incluida', d: 'Cada bebida con su tapa gratis.' },
+  { t: 'Variedades por mesa', d: 'La mesa ve cuántas puede pedir en cada ronda.' },
+  { t: 'Tapas extra de pago', d: 'Se piden aparte, con su precio.' },
+  { t: 'Llamar al camarero', d: 'Un botón para que la mesa te avise.' },
+  { t: 'Horas punta tranquilas', d: 'La terraza pide sola y tu equipo sirve.' },
+  { t: 'Tú pones las reglas', d: 'Qué tapas van gratis y cuáles se cobran.' },
 ];
 
-const FAQ = [
-  { q: '¿ScanOrder gestiona la tapa incluida con la bebida?', a: 'Sí. Es una función pensada para los bares de aquí: cada bebida da derecho a su tapa y el cliente la elige desde el móvil, con un tope de variedades por mesa para no liar a la barra.' },
-  { q: '¿Y si alguien no quiere tapa?', a: 'Existe la opción “Sin tapa”. El cliente puede renunciar a ella, y puede dejar una nota a cocina si tiene alguna alergia o preferencia.' },
-  { q: '¿Puedo cobrar un suplemento en algunas tapas?', a: 'Sí. Las tapas normales van incluidas y, si quieres, puedes marcar un pequeño suplemento en las tapas premium.' },
-  { q: '¿Sirve para la terraza y las horas punta?', a: 'Justo para eso. Cuando se llena, los clientes piden y pagan solos desde el móvil, y tu equipo se centra en servir.' },
+const PREGUNTAS = [
+  { q: '¿ScanOrder entiende la tapa incluida con la bebida?', a: 'Sí. Cada bebida da derecho a su tapa y la app se lo dice al cliente: «Tu caña lleva 1 tapa gratis. Pídesela al camarero cuando te la traiga».' },
+  { q: '¿El cliente elige la tapa en el móvil?', a: 'La tapa gratis se la pide al camarero, como siempre. La app le avisa de cuántas le tocan y de cuántas variedades puede pedir la mesa. Las tapas extra sí las pide desde el móvil, con su precio.' },
+  { q: '¿Puedo cobrar algunas tapas?', a: 'Sí. Desde el panel marcas qué tapas van gratis con la bebida y cuáles se pueden pedir aparte, con su precio.' },
+  { q: '¿Sirve para la terraza y las horas punta?', a: 'Justo para eso. Cuando se llena, los clientes piden solos desde el móvil y tu equipo se centra en servir.' },
 ];
 
-const ParaBares = () => {
-  useSeo({
-    title: 'Software y carta QR para bares (con tapa incluida) | ScanOrder',
-    description: 'Carta QR y pedidos por QR para bares, con la tapa incluida con la bebida: el cliente pide y elige su tapa desde el móvil. Menos colas, menos errores y más ventas en tu bar.',
-    path: '/para-bares',
-  });
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  return (
-    <div className="cpage">
-      <main>
-        {/* HERO */}
-        <section className="cp-hero">
-          <div className="container">
-            <span className="eyebrow">Para bares · Tapa incluida</span>
-            <h1 className="cp-h1">
-              Carta QR para <span className="text-gold">bares</span>, con la tapa incluida
-            </h1>
-            <p className="cp-lead">
-              ScanOrder no es una carta genérica: entiende cómo funciona un bar de verdad.
-              Tus clientes <strong>piden la bebida</strong>, <strong>eligen su tapa</strong> desde
-              el móvil y <strong>pagan en la mesa</strong>. Menos colas en la barra, menos errores
-              y más rondas. Como los bares de toda la vida, pero sin liarse.
-            </p>
-            <div className="cp-actions">
-              <Link to="/presupuesto" className="btn btn-primary">Pide presupuesto</Link>
-              <Link to="/" className="btn btn-ghost">← Volver al inicio</Link>
-            </div>
-          </div>
-        </section>
-
-        {/* TAPA INCLUIDA */}
-        <section className="cp-section cp-section--alt">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">La tapa incluida, como aquí de toda la vida</h2>
-            <p>
-              En los bares de Jaén la bebida lleva su tapa, y ScanOrder lo gestiona tal cual:
-              cada <strong>bebida da derecho a su tapa</strong> y el cliente <strong>elige cuál
-              quiere</strong> desde su móvil. Para que la barra no se vuelva loca, hay un
-              <strong> tope de variedades por mesa</strong> (por ejemplo, 2): cuando la mesa elige
-              sus tapas, el resto de la ronda va sobre esas.
-            </p>
-            <p>
-              Además contempla la opción <strong>“Sin tapa”</strong> para quien no quiere, una
-              <strong> nota a cocina</strong> para alergias o preferencias, y un
-              <strong> suplemento opcional</strong> en las tapas premium. Todo lo que pasa en un bar
-              de verdad, resuelto.
-            </p>
-          </div>
-        </section>
-
-        {/* CÓMO FUNCIONA */}
-        <section className="cp-section">
-          <div className="container">
-            <h2 className="cp-h2">Cómo funciona en tu bar</h2>
-            <div className="cp-steps">
-              {PASOS.map((s) => (
-                <article className="cp-step" key={s.n}>
-                  <span className="cp-step-n">{s.n}</span>
-                  <h3 className="cp-step-t">{s.t}</h3>
-                  <p className="cp-step-d">{s.d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* VENTAJAS */}
-        <section className="cp-section cp-section--alt">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Ventajas para tu bar</h2>
-            <ul className="cp-list">
-              {VENTAJAS.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Preguntas frecuentes</h2>
-            <div className="cp-faq">
-              {FAQ.map((f) => (
-                <div className="cp-faq-item" key={f.q}>
-                  <h3 className="cp-faq-q">{f.q}</h3>
-                  <p className="cp-faq-a">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="cp-cta">
-          <div className="container">
-            <h2 className="cp-cta-title">¿Lo quieres en tu bar?</h2>
-            <p className="cp-cta-sub">Te montamos una demo con la tapa incluida y te pasamos propuesta sin compromiso.</p>
-            <Link to="/presupuesto" className="btn btn-primary">Pide tu presupuesto</Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
+// Móvil de ejemplo hecho en HTML con los textos que enseña la app en un bar.
+const MovilTapas = () => (
+  <figure className="movil movil--c tapas-mock" aria-label="Ejemplo de la carta de un bar con la tapa incluida">
+    <div className="tapas-mock__pantalla">
+      <div className="tapas-mock__arriba"><span>Mesa 5</span><span className="tapas-mock__abierto">● Abierto</span></div>
+      <p className="tapas-mock__titulo">Tapas</p>
+      {[['Tapa de tortilla', '2,50 €'], ['Tapa de ensaladilla', '2,20 €'], ['Tapa de croquetas', '2,80 €']].map(([n, p]) => (
+        <div className="tapas-mock__tapa" key={n}>
+          <b>{n}</b>
+          <span className="tapas-mock__gratis">Gratis con tu bebida · pídesela al camarero</span>
+          <span className="tapas-mock__aparte">Pedir aparte · {p}</span>
+        </div>
+      ))}
+      <div className="tapas-mock__aviso">Con este pedido te tocan 3 tapas · pídeselas al camarero</div>
+      <div className="tapas-mock__pedido"><span>3</span>Ver pedido<b>5,40 €</b></div>
     </div>
-  );
-};
+  </figure>
+);
+
+const ParaBares = () => (
+  <Pagina seo={{
+    title: 'Software y carta QR para bares (con tapa incluida) | ScanOrder',
+    description: 'Carta QR y pedidos por QR para bares, con la tapa incluida con la bebida: la app avisa al cliente de las tapas que le tocan y las extra se piden aparte. Menos colas en la barra.',
+    path: '/para-bares',
+  }}>
+    <section className="hero">
+      <div className="caja">
+        <h1>Carta QR para bares, con la tapa incluida.</h1>
+        <p className="sub">Tus clientes piden la bebida desde el móvil y la app les dice cuántas tapas les tocan. Como los bares de toda la vida, pero sin liarse.</p>
+        <div className="hero__acciones">
+          <Link className="boton boton--oro" to="/presupuesto">Pide una demo</Link>
+          <Link className="boton boton--borde" to="/para-bares#como">Cómo funciona</Link>
+        </div>
+      </div>
+      <div className="escenario en-negro">
+        <div className="caja">
+          <Movil className="movil--s" src={movilCarta} alt="Carta digital con secciones y platos" lazy={false} />
+          <MovilTapas />
+          <Movil className="movil--s" src={movilExtras} alt="Pedido con sugerencia de extras" lazy={false} />
+        </div>
+      </div>
+    </section>
+
+    <section className="sec">
+      <div className="caja"><div className="texto">
+        <h2 className="titulo">En el bar, la bebida lleva su tapa.</h2>
+        <p style={{ marginTop: 'var(--e3)' }}>ScanOrder lo entiende tal cual: cada bebida da derecho a su tapa, la app se lo dice al cliente y la tapa se la sirve tu camarero, como siempre.</p>
+        <p>Si la mesa quiere más, pide las tapas extra desde el móvil, con su precio. Y la mesa sabe cuántas variedades puede pedir en cada ronda, para que la barra no se líe.</p>
+      </div></div>
+    </section>
+
+    <section className="sec sec--alt" id="como">
+      <div className="caja">
+        <div className="cabecera">
+          <h2 className="titulo">Cómo funciona en tu bar.</h2>
+        </div>
+        <Indice items={PASOS} numerada />
+      </div>
+    </section>
+
+    <section className="sec">
+      <div className="caja">
+        <div className="cabecera">
+          <h2 className="titulo">Ventajas para tu bar.</h2>
+        </div>
+        <Indice items={VENTAJAS} tres />
+      </div>
+    </section>
+
+    <section className="sec negro en-negro">
+      <div className="caja bloque">
+        <div>
+          <h2 className="titulo">Todo llega a la pantalla de cocina.</h2>
+          <p>Bebidas, raciones y tapas entran por mesa en tiempo real. Las tapas que se cobran aparte salen marcadas para que nadie se equivoque.</p>
+          <Puntos items={['Comandas por mesa, al momento', 'Tapas de pago bien marcadas', 'Avisos cuando una mesa llama']} />
+        </div>
+        <div>
+          <Ventana src={panelCocina} alt="Pantalla de cocina con comandas por mesa" ancho="1600" alto="830" />
+          <p className="nota-captura">Captura de demostración.</p>
+        </div>
+      </div>
+    </section>
+
+    <Preguntas preguntas={PREGUNTAS} />
+    <Cierre titulo="¿Lo quieres en tu bar?" texto="Te montamos una demo con tus bebidas y tus tapas y te preparamos una propuesta, sin compromiso." />
+  </Pagina>
+);
 
 export default ParaBares;

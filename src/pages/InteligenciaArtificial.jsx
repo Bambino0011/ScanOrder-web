@@ -1,174 +1,113 @@
-import './CartaDigitalQR.css';
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Footer from '../components/Footer';
-import useSeo from '../hooks/useSeo';
+import Pagina from '../clara/Pagina';
+import { Movil, Ventana, Puntos, Indice, Preguntas, Cierre } from '../clara/piezas';
+import movilSumiller from '../assets/inicio/movil-sumiller.webp';
+import movilSumillerResp from '../assets/app/sommelier-resp.webp';
+import movilIdioma from '../assets/inicio/movil-idioma.webp';
+import movilExtras from '../assets/inicio/movil-extras.webp';
+import panelAnaliticas from '../assets/inicio/panel-analiticas.webp';
 
 const USOS = [
-  {
-    n: '01',
-    t: 'Sommelier con IA',
-    d: 'Recomienda platos y maridajes a cada cliente, como un camarero experto. Sugiere el vino para ese plato o el plato estrella según lo que ya ha pedido.',
-  },
-  {
-    n: '02',
-    t: 'Sugerencia al pagar',
-    d: 'Justo en el momento del cobro, la IA propone un extra a medida (un postre, una copa, un café). Sube el ticket medio sin que nadie tenga que “vender”.',
-  },
-  {
-    n: '03',
-    t: 'Analítica para el jefe',
-    d: 'En tu panel, la IA analiza las ventas: qué platos se venden más y a qué horas, cuándo conviene promocionar cada uno, y qué productos rinden poco y deberías reemplazar.',
-  },
+  { t: 'Sumiller digital', d: 'Recomienda platos y maridajes según lo que le apetece al cliente.' },
+  { t: 'Carta en su idioma', d: 'Traduce la carta para que cada cliente la lea en el suyo.' },
+  { t: 'Extras al pedir', d: 'Propone un postre, una copa o un café que encaja con el pedido.' },
 ];
 
-const VENTAJAS = [
-  'Más ticket medio: la IA sugiere el extra adecuado en el momento justo.',
-  'Decisiones con datos, no a ojo: sabes qué vender, cuándo y a quién.',
-  'Menos producto parado: detecta lo que casi no se vende para reemplazarlo.',
-  'Carta más rentable: potencia tus platos estrella y corrige los flojos.',
-  'Trabaja sola, 24/7: aprende de cada servicio sin que tengas que tocar nada.',
+const PREGUNTAS = [
+  { q: '¿La IA recomienda platos al cliente?', a: 'Sí. El sumiller digital propone platos y maridajes según lo que el cliente le cuenta, siempre con lo que hay en tu carta.' },
+  { q: '¿Cómo traduce la carta?', a: 'La IA traduce los nombres y las descripciones de tus platos. El cliente ve la carta en su idioma sin que tengas que hacer nada.' },
+  { q: '¿Qué veo yo en el panel?', a: 'Tus ventas, el ticket medio, la tendencia y los productos que más se venden. Así sabes qué funciona y qué conviene revisar de la carta.' },
+  { q: '¿Tengo que saber de tecnología?', a: 'No. Todo funciona solo y te lo enseñamos en la demo.' },
 ];
 
-const FAQ = [
-  { q: '¿La IA recomienda platos al cliente automáticamente?', a: 'Sí. El sommelier con IA sugiere platos y maridajes a cada cliente según lo que está pidiendo, como haría un buen camarero.' },
-  { q: '¿Cómo ayuda a vender más al pagar?', a: 'En el momento del cobro, la IA propone un extra a medida (postre, copa, café). Es una sugerencia natural que sube el ticket medio sin presionar.' },
-  { q: '¿Qué datos analiza para el dueño?', a: 'Analiza las ventas para decirte qué platos se venden más y a qué horas, cuándo promocionar cada uno y qué productos rinden poco y conviene reemplazar. Todo en el panel de administración.' },
-  { q: '¿Tengo que saber de tecnología para usarlo?', a: 'No. La IA trabaja sola en segundo plano y te muestra las conclusiones de forma sencilla en tu panel.' },
-];
-
-const InteligenciaArtificial = () => {
-  useSeo({
+const InteligenciaArtificial = () => (
+  <Pagina seo={{
     title: 'Inteligencia artificial para restaurantes y bares | ScanOrder',
-    description: 'La IA de ScanOrder recomienda platos a tus clientes, sugiere extras al pagar para subir el ticket y analiza tus ventas para decirte qué vender, cuándo y qué reemplazar. IA para hostelería.',
+    description: 'La IA de ScanOrder recomienda platos y maridajes a tus clientes con un sumiller digital, traduce la carta a su idioma y sugiere extras al pedir. IA para hostelería.',
     path: '/inteligencia-artificial',
-  });
+  }}>
+    <section className="hero">
+      <div className="caja">
+        <h1>Inteligencia artificial para tu restaurante o bar.</h1>
+        <p className="sub">Un sumiller digital que recomienda en cada mesa, la carta en el idioma de cada cliente y sugerencias en el momento de pedir.</p>
+        <div className="hero__acciones">
+          <Link className="boton boton--oro" to="/presupuesto">Pide una demo</Link>
+          <Link className="boton boton--borde" to="/inteligencia-artificial#usos">Qué hace</Link>
+        </div>
+      </div>
+      <div className="escenario en-negro">
+        <div className="caja">
+          <Movil className="movil--s" src={movilSumiller} alt="Sumiller digital abierto en la carta" lazy={false} />
+          <Movil className="movil--c" src={movilSumillerResp} alt="Sumiller digital recomendando platos al cliente" lazy={false} />
+          <Movil className="movil--s" src={movilIdioma} alt="La carta traducida al árabe" lazy={false} />
+        </div>
+      </div>
+    </section>
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    <section className="sec sec--alt" id="usos">
+      <div className="caja">
+        <div className="cabecera">
+          <h2 className="titulo">Tres formas en que la IA trabaja por ti.</h2>
+        </div>
+        <Indice items={USOS} numerada tres />
+      </div>
+    </section>
 
-  return (
-    <div className="cpage">
-      <main>
-        {/* HERO */}
-        <section className="cp-hero">
-          <div className="container">
-            <span className="eyebrow">Inteligencia artificial · Hostelería</span>
-            <h1 className="cp-h1">
-              <span className="text-gold">Inteligencia artificial</span> para tu restaurante o bar
-            </h1>
-            <p className="cp-lead">
-              ScanOrder usa IA en los tres momentos que más importan: <strong>recomienda platos</strong> a
-              tus clientes, <strong>sugiere extras al pagar</strong> para subir el ticket medio y
-              <strong> analiza tus ventas</strong> para decirte qué vender, cuándo y qué reemplazar.
-              Como tener un maître y un analista trabajando para ti las 24 horas.
-            </p>
-            <div className="cp-actions">
-              <Link to="/presupuesto" className="btn btn-primary">Pide presupuesto</Link>
-              <Link to="/" className="btn btn-ghost">← Volver al inicio</Link>
-            </div>
+    <section className="sec">
+      <div className="caja">
+        <div className="bloque">
+          <div className="bloque__visual">
+            <Movil src={movilSumiller} alt="Sumiller digital abierto en la carta" />
+            <Movil src={movilSumillerResp} alt="Recomendaciones del sumiller con platos de la carta" />
           </div>
-        </section>
-
-        {/* LOS 3 USOS */}
-        <section className="cp-section cp-section--alt">
-          <div className="container">
-            <h2 className="cp-h2">Tres formas en que la IA trabaja por ti</h2>
-            <div className="cp-steps">
-              {USOS.map((u) => (
-                <article className="cp-step" key={u.n}>
-                  <span className="cp-step-n">{u.n}</span>
-                  <h3 className="cp-step-t">{u.t}</h3>
-                  <p className="cp-step-d">{u.d}</p>
-                </article>
-              ))}
-            </div>
+          <div>
+            <h3>Recomienda como un camarero experto.</h3>
+            <p>El cliente le cuenta lo que le apetece y el sumiller le propone platos y maridajes de tu carta, con su foto y su precio, listos para añadir al pedido.</p>
+            <Puntos items={['Solo recomienda lo que hay en tu carta', 'Maridajes para cada plato', 'Un experto en cada mesa, sin sumar personal']} />
           </div>
-        </section>
+        </div>
 
-        {/* SOMMELIER */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Sommelier con IA: recomienda como un experto</h2>
-            <p>
-              Cada cliente recibe sugerencias personalizadas mientras mira la carta: el
-              <strong> maridaje</strong> perfecto para su plato, el plato estrella que combina con
-              lo que ya ha pedido, o una alternativa si tiene una alergia. Es como tener un
-              <strong> camarero experto</strong> en cada mesa, sin sumar personal.
-            </p>
+        <div className="bloque bloque--inv">
+          <div className="bloque__visual">
+            <Movil src={movilIdioma} alt="La carta traducida al árabe" />
           </div>
-        </section>
-
-        {/* SUGERENCIA AL PAGAR */}
-        <section className="cp-section cp-section--alt">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Sugerencia al pagar: más ticket, sin presionar</h2>
-            <p>
-              En el momento del cobro, la IA propone un <strong>extra a medida</strong> —un postre,
-              una copa, un café— según lo que el cliente ha consumido. Es una recomendación natural
-              que <strong>sube el ticket medio</strong> de forma constante, servicio tras servicio,
-              sin que tu equipo tenga que “vender” nada.
-            </p>
+          <div>
+            <h3>Tu carta, en el idioma de cada cliente.</h3>
+            <p>Los turistas leen la carta en su idioma, con los nombres y las descripciones traducidos. Tú solo escribes la carta una vez.</p>
+            <Puntos items={['Varios idiomas', 'Nombres y descripciones traducidos', 'Útil en zonas turísticas']} />
           </div>
-        </section>
+        </div>
 
-        {/* ANALÍTICA */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Analítica con IA en tu panel</h2>
-            <p>
-              En el panel de administración, la IA convierte tus ventas en <strong>decisiones claras</strong>:
-            </p>
-            <ul className="cp-list">
-              <li>Qué platos se venden más y a qué horas del día.</li>
-              <li>Cuándo conviene promocionar cada plato para vender más.</li>
-              <li>Qué productos rinden poco y deberías reemplazar o quitar de la carta.</li>
-              <li>Cómo evoluciona tu negocio para que decidas con datos, no a ojo.</li>
-            </ul>
+        <div className="bloque">
+          <div className="bloque__visual">
+            <Movil src={movilExtras} alt="Pedido con sugerencia de extras" />
           </div>
-        </section>
-
-        {/* VENTAJAS */}
-        <section className="cp-section cp-section--alt">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Por qué la IA marca la diferencia</h2>
-            <ul className="cp-list">
-              {VENTAJAS.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
+          <div>
+            <h3>El extra adecuado, sin presionar.</h3>
+            <p>Mientras pide, la carta le propone un postre, una copa o un café que encaja con lo que lleva. Como lo haría un buen camarero.</p>
+            <Puntos items={['Postres, copas y cafés', 'Se añade con un toque', 'Sin que tu equipo tenga que «vender»']} />
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        {/* FAQ */}
-        <section className="cp-section">
-          <div className="container cp-narrow">
-            <h2 className="cp-h2">Preguntas frecuentes</h2>
-            <div className="cp-faq">
-              {FAQ.map((f) => (
-                <div className="cp-faq-item" key={f.q}>
-                  <h3 className="cp-faq-q">{f.q}</h3>
-                  <p className="cp-faq-a">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+    <section className="sec negro en-negro">
+      <div className="caja bloque">
+        <div>
+          <h2 className="titulo">Y tú decides con datos.</h2>
+          <p>En el panel ves tus ingresos, el ticket medio, la tendencia y los productos que más se venden. Así sabes qué funciona y qué conviene revisar de la carta.</p>
+          <Puntos items={['Ventas y ticket medio', 'Productos más vendidos', 'La evolución de tu local']} />
+        </div>
+        <div>
+          <Ventana src={panelAnaliticas} alt="Panel de analíticas con ventas y productos más vendidos" ancho="1600" alto="869" />
+          <p className="nota-captura">Captura de demostración.</p>
+        </div>
+      </div>
+    </section>
 
-        {/* CTA */}
-        <section className="cp-cta">
-          <div className="container">
-            <h2 className="cp-cta-title">Pon la IA a trabajar en tu local</h2>
-            <p className="cp-cta-sub">Te enseñamos cómo funciona con una propuesta sin compromiso.</p>
-            <Link to="/presupuesto" className="btn btn-primary">Pide tu presupuesto</Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
-  );
-};
+    <Preguntas preguntas={PREGUNTAS} />
+    <Cierre titulo="Pon la IA a trabajar en tu local." texto="Te enseñamos el sumiller y la carta traducida funcionando, con una demo y sin compromiso." />
+  </Pagina>
+);
 
 export default InteligenciaArtificial;
