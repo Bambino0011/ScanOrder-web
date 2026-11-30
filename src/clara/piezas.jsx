@@ -20,14 +20,6 @@ export const Ventana = ({ src, alt, tipo = '', ancho, alto }) => (
   </figure>
 );
 
-// Tarjeta flotante encima de las capturas. Es decorativa: lo importante ya está en el texto.
-export const Chip = ({ icono, titulo, detalle, className = '', retraso, negro, burbuja }) => (
-  <div className={`chip ${burbuja ? 'chip--burbuja' : ''} ${className}`.trim()} style={retraso ? { '--retraso': retraso } : undefined} aria-hidden="true">
-    {icono && <span className={`chip__ico ${negro ? 'chip__ico--negro' : ''}`.trim()}><Icono nombre={icono} tam={18} grosor={2.1} /></span>}
-    <span><b>{titulo}</b>{detalle && <small>{detalle}</small>}</span>
-  </div>
-);
-
 export const Pasos = ({ pasos, n }) => (
   <ol className="pasos" style={{ '--n': n || pasos.length, listStyle: 'none', margin: 0, padding: 0 }}>
     {pasos.map((p, i) => (

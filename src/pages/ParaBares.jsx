@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Pagina from '../clara/Pagina';
 import Icono from '../clara/Icono';
-import { Etiqueta, Chip, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
+import { Etiqueta, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
 import fotoBar from '../assets/app/foto3.webp';
 import panelCocina from '../assets/inicio/panel-cocina.webp';
 import './ParaBares.css';
@@ -70,8 +70,6 @@ const ParaBares = () => (
         </div>
         <div className="hero-p__visual">
           <MovilTapas />
-          <Chip className="chip--a" icono="cerveza" titulo="Tu caña lleva 1 tapa gratis" detalle="Pídesela al camarero" retraso=".7s" />
-          <Chip className="chip--b" icono="usuarios" titulo="Hasta 2 variedades" detalle="Por mesa en cada ronda" retraso="1s" negro />
         </div>
       </div>
     </section>

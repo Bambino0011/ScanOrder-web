@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Pagina from '../clara/Pagina';
 import Icono from '../clara/Icono';
-import { Etiqueta, Movil, Ventana, Chip, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
+import { Etiqueta, Movil, Ventana, Pasos, Tarjetas, Puntos, Preguntas, Cierre } from '../clara/piezas';
 import movilCarta from '../assets/inicio/movil-carta.webp';
 import movilProducto from '../assets/inicio/movil-producto.webp';
 import movilExtras from '../assets/inicio/movil-extras.webp';
@@ -67,9 +67,6 @@ const Inicio = () => (
           <Movil className="movil--c" src={movilCarta} alt="Carta digital de ScanOrder con secciones y platos con foto" lazy={false} />
           <Movil className="movil--s" src={movilSumiller} alt="Sumiller digital recomendando platos" lazy={false} />
         </div>
-        <Chip className="chip--1" icono="qr" titulo="Mesa 4" detalle="Carta abierta en el móvil" retraso=".8s" />
-        <Chip className="chip--2" icono="check" titulo="Pedido enviado" detalle="Llega a cocina y a barra" retraso="1.05s" negro />
-        <Chip className="chip--3" icono="idioma" titulo="Carta en inglés" detalle="Se traduce sola" retraso="1.3s" />
       </div>
     </section>
 

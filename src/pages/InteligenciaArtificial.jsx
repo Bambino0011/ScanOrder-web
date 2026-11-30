@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Pagina from '../clara/Pagina';
 import Icono from '../clara/Icono';
-import { Etiqueta, Movil, Ventana, Chip, Pasos, Puntos, Preguntas, Cierre } from '../clara/piezas';
+import { Etiqueta, Movil, Ventana, Pasos, Puntos, Preguntas, Cierre } from '../clara/piezas';
 import movilSumiller from '../assets/inicio/movil-sumiller.webp';
 import movilSumillerResp from '../assets/app/sommelier-resp.webp';
 import movilIdioma from '../assets/inicio/movil-idioma.webp';
@@ -40,8 +40,6 @@ const InteligenciaArtificial = () => (
         </div>
         <div className="hero-p__visual">
           <Movil src={movilSumillerResp} alt="Sumiller digital recomendando platos al cliente" lazy={false} />
-          <Chip className="chip--a" burbuja titulo="¿Qué me recomiendas para desayunar algo dulce?" retraso=".7s" />
-          <Chip className="chip--b" icono="chispa" titulo="Sumiller digital" detalle="Te va perfecto: gofre" retraso="1s" negro />
         </div>
       </div>
     </section>
