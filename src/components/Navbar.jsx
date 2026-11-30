@@ -5,12 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Navbar.css';
 
 const LINKS = [
-  { href: '#plataforma', label: 'Plataforma' },
+  { href: '#jefe', label: 'Plataforma' },
   { to: '/carta-digital-qr', label: 'Carta QR' },
   { to: '/inteligencia-artificial', label: 'IA' },
   { to: '/para-bares', label: 'Para bares' },
-  { href: '#producto', label: 'Producto' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#cliente', label: 'Producto' },
+  { href: '#preguntas', label: 'FAQ' },
 ];
 
 const Navbar = () => {
